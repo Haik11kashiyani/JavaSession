@@ -13,8 +13,7 @@ public class PaymentImplementation implements PaymentSystem {
         boolean b = validatePaymentDetails.upiValidation(upiId);
         if (b)
             System.out.println("invalid upi id..");
-        else
-            System.out.println("transaction done");
+
 
     }
 
@@ -28,8 +27,6 @@ public class PaymentImplementation implements PaymentSystem {
         boolean b = validatePaymentDetails.creditCardValidation(cvvnumber,creditcardnumber);
         if (b)
             System.out.println("invalid credit card or cvv..");
-        else
-            System.out.println("transaction done");
 
     }
 
@@ -43,8 +40,6 @@ public class PaymentImplementation implements PaymentSystem {
         boolean b = validatePaymentDetails.debitCardValidation(debitcvvnumber,debitcardnumber);
         if (b)
             System.out.println("invalid debit card or cvv..");
-        else
-            System.out.println("transaction done");
 
     }
 
@@ -57,8 +52,6 @@ public class PaymentImplementation implements PaymentSystem {
         boolean b = validatePaymentDetails.netBankingValidation(ifscCode,accountNumber);
         if (b)
             System.out.println("invalid ifsc code or account number");
-        else
-            System.out.println("transaction done");
 
     }
 
@@ -69,8 +62,6 @@ public class PaymentImplementation implements PaymentSystem {
         boolean b = validatePaymentDetails.digitalWalletValidation(walletId);
         if (b)
             System.out.println("invalid wallet id..");
-        else
-            System.out.println("transaction done");
 
     }
 }

@@ -28,7 +28,9 @@ public class PaymentDetails {
         this.debitCard = debitCard;
         this.debitCardCvv = debitCardCvv;
     }
-
+    public PaymentDetails() {
+        this.id = nextId++;
+    }
     public String getName() {
         return name;
     }
@@ -110,10 +112,20 @@ public class PaymentDetails {
     }
 
     public void printAll() {
+        System.out.println("\n========== Account Information ==========");
         System.out.println("Account ID: " + id);
         System.out.println("Name: " + name);
-        System.out.println("Account type: " + accountType);
+        System.out.println("Account Type: " + accountType);
         System.out.println("Balance: " + balance);
+        System.out.println("\n========== Payment Details ==========");
+        System.out.println("UPI ID: " + upiId);
+        System.out.println("Digital Wallet ID: " + digitalWalletId);
+        System.out.println("IFSC Code: " + ifscCode);
+        System.out.println("Credit Card: " + creditCard);
+        System.out.println("Credit Card CVV: " + creditCardCvv);
+        System.out.println("Debit Card: " + debitCard);
+        System.out.println("Debit Card CVV: " + debitCardCvv);
+        System.out.println("=========================================\n");
     }
 
 

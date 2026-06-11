@@ -34,4 +34,7 @@ public class Box {
     public void setWeight(double weight) {
         this.weight = weight;
     }
+    public void show(){
+        System.out.println("inside Box class");
+    }
 }

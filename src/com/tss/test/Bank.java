@@ -1,112 +1,148 @@
 package com.tss.test;
 
 import com.tss.entitys.BankAccount;
+import com.tss.entitys.BankCurrent;
+import com.tss.entitys.BankSavings;
+import com.tss.entitys.PaymentDetails;
 
 import java.util.Scanner;
 
+import static com.tss.Validation.ValidationForAll.inputInteger;
+import static com.tss.Validation.ValidationForAll.inputString;
+
+
 public class Bank {
     public static void main(String[] args) {
-        BankAccount user1=new BankAccount();
-        Scanner scanner =  new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
+        BankAccount userAccount;
 
-        System.out.println("Enter the Account details");
-        System.out.println("Enter your name :");
-        user1.setName(scanner.nextLine());
+        System.out.println("Enter the account details");
+
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine();
+
+        double openingBalance;
         while (true) {
-            System.out.println("Enter the Account account balance :");
-            double balanceInput = scanner.nextDouble();
-            if (balanceInput < 500) {
-                System.out.println("You can not enter less than 500");
-            }
-            else {
-                user1.setBalance(balanceInput);
+            System.out.print("Enter the account opening balance (minimum 500): ");
+            openingBalance = scanner.nextDouble();
+            if (openingBalance < 500) {
+                System.out.println("You cannot enter less than 500.");
+            } else {
                 break;
             }
         }
-        while (true) {
-            System.out.println("enter the account type " +
-                    "1.current" +
-                    "2.savings");
 
+        while (true) {
+            System.out.println("Choose account type:");
+            System.out.println("1. Savings");
+            System.out.println("2. Current");
             int accountType = scanner.nextInt();
 
-            if (accountType ==1) {
-                user1.setAccountType("Current Account");
-
+            if (accountType == 1) {
+                userAccount = new BankSavings(name, openingBalance, upiId, digitalWalletId, ifscCode, creditCard, creditCardCvv, debitCard,  debitCardCvv);
                 break;
-            } else if (accountType==2) {
-                user1.setAccountType("Savings Account");
+            } else if (accountType == 2) {
+                userAccount = new BankCurrent(name, openingBalance, upiId, digitalWalletId, ifscCode, creditCard, creditCardCvv, debitCard,  debitCardCvv);
                 break;
             } else {
-                System.out.println("invalid input");
-
+                System.out.println("Invalid input. Please choose 1 or 2.");
             }
         }
 
-        int choice=0;
-        while (true){
+        int choice;
+        do {
+            System.out.println("\nChoose operation:");
+            System.out.println("1. Deposit");
+            System.out.println("2. Withdraw");
+            System.out.println("3. Balance");
+            System.out.println("4. Print information");
+            System.out.println("5. Exit");
+            choice = scanner.nextInt();
 
+            if (choice == 1) {
+                System.out.print("Enter the amount to deposit: ");
+                double amount = scanner.nextDouble();
+                userAccount.deposit(amount);
+                System.out.println("Current balance: " + ((PaymentDetails) userAccount).getBalance());
+            } else if (choice == 2) {
+                while (true) {
+                    System.out.println("enter the payment type :");
+                    System.out.println("1. upi\n2. credit card\n3. debit card\n4. net banking\n5. digital wallet\n6. exit");
 
-        System.out.println("enter 1.deposit " +
-                "           2. withdraw " +
-                "3. balance"+
-                "4. print information"+
-                "5. exit"
-        );
-        choice=scanner.nextInt();
+                    int choicePayment= inputInteger();
+                    if (choice == 6) {
+                        System.out.println("Exiting payment menu.");
+                        break;
+                    }
+                    if (choice < 1 || choice > 6) {
+                        System.out.println("Invalid choice.");
+                        continue;
+                    }
 
-        if (choice==1)
-        {
+                    PaymentDetails details = new PaymentDetails();
+                    boolean invalid = false;
 
-            System.out.println("enter the amount to deposit :");
-            double balance=scanner.nextDouble();
+                    switch (choicePayment) {
+                        case 1: // UPI
+                            System.out.println("Enter UPI id:");
+                            details.setUpiId(inputString());
+                            invalid = validator.upiValidation(details.getUpiId());
+                            break;
 
-            if (balance<0)
-            {
-                System.out.println("invalid input");
+                        case 2: // Credit card
+                            System.out.println("Enter credit card number:");
+                            details.setCreditCardNumber((long) inputInteger());
+                            System.out.println("Enter CVV:");
+                            details.setCvv(inputInteger());
+                            invalid = validator.creditCardValidation((int) details.getCreditCardNumber(), details.getCvv());
+                            break;
 
+                        case 3: // Debit card
+                            System.out.println("Enter debit card number:");
+                            details.setDebitCardNumber((long) inputInteger());
+                            System.out.println("Enter CVV:");
+                            details.setCvv(inputInteger());
+                            invalid = validator.debitCardValidation(details.getCvv(), (int) details.getDebitCardNumber());
+                            break;
 
+                        case 4: // Net banking
+                            System.out.println("Enter account number:");
+                            details.setAccountNumber(inputInteger());
+                            System.out.println("Enter IFSC code:");
+                            details.setIfscCode(inputString());
+                            invalid = validator.netBankingValidation(details.getIfscCode(), details.getAccountNumber());
+                            break;
+
+                        case 5: // Wallet
+                            System.out.println("Enter wallet id:");
+                            details.setWalletId(inputInteger());
+                            invalid = validator.digitalWalletValidation(details.getWalletId());
+                            break;
+                    }
+
+                    if (invalid) {
+                        System.out.println("Invalid details.");
+                    } else {
+                        System.out.println("Transaction done.");
+                    }
+                }
             }
-            else {
-                user1.deposit(balance);
-                System.out.println("current balance :"+user1.getBalance());
+                System.out.print("Enter the amount to withdraw: ");
+                double amount = scanner.nextDouble();
+                if (userAccount.withdraw(amount)) {
+                    System.out.println("Withdraw successful. Current balance: " + userAccount.getBalance());
+                }
+            } else if (choice == 3) {
+                System.out.println("Current balance: " + ((PaymentDetails) userAccount).getBalance());
+            } else if (choice == 4) {
+                ((PaymentDetails) userAccount).printAll();
+            } else if (choice == 5) {
+                System.out.println("Goodbye!");
+            } else {
+                System.out.println("Enter a valid choice.");
             }
+        } while (choice != 5);
 
-
-        } else if (choice==2) {
-            System.out.println("enter the amount to withdraw :");
-            double balance=scanner.nextDouble();
-        if (balance<0){
-            System.out.println("invalid input");
-        }
-        else {
-            if (user1.getBalance()<(500+balance))
-            {
-                System.out.println("500rupees must in Bank Account");
-                System.out.println("current balance :"+user1.getBalance());
-
-            }
-            else
-            {
-                user1.withdraw(balance);
-                System.out.println("current balance :"+user1.getBalance());
-            }
-        }
-        }
-        else if(choice==3)
-        {System.out.println("current balance :"+user1.getBalance());
-
-
-        } else if (choice==4) {
-            user1.printAll();
-        } else if (choice==5) {
-            break;
-        } else {
-            System.out.println("enter valid choice");
-        }
-        }
-
-        BankAccount account2=new BankAccount("Prince",1500,"Saving Account");
-        account2.printAll();
+        scanner.close();
     }
 }

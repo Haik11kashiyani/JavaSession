@@ -19,4 +19,8 @@ public class BoxSize extends Box{
         return "weight : "+getWeight()+"height :"+getHeight()+
         "depth :"+getDepth()+"size :"+size+" ";
     }
+    public void show(){
+        System.out.println("inside from the Box size child");
+
+    }
 }

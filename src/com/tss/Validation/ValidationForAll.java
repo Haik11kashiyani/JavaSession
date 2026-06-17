@@ -3,6 +3,8 @@ package com.tss.Validation;
 import java.util.Scanner;
 
 public class ValidationForAll {
+    private static final Scanner scanner = new Scanner(System.in);
+
     public static <t> boolean stringValid(t data) {
         boolean result = false;
         String datatype = data.getClass().getSimpleName();
@@ -24,34 +26,25 @@ public class ValidationForAll {
     }
 
     public static String inputString() {
-
-        String fristInput;
-        Scanner scanner = new Scanner(System.in);
-        while (true)
+        while (true) {
             try {
-                fristInput = scanner.nextLine();
-                return fristInput;
-
-        } catch (Exception e) {
-            System.out.println("Enter valid strings");
-        }
-
-    }
-    public static int inputInteger() {
-
-        int fristInput;
-        Scanner scanner = new Scanner(System.in);
-        while (true)
-            try {
-                fristInput = scanner.nextInt();
-                scanner.nextLine();
-                return fristInput;
-
-
-                } catch (Exception e) {
-                    System.out.println("Enter valid numbers only :");
+                return scanner.nextLine();
+            } catch (Exception e) {
+                System.out.println("Enter valid strings");
                 scanner.nextLine();
             }
+        }
+    }
+
+    public static int inputInteger() {
+        while (true) {
+            try {
+                String line = scanner.nextLine();
+                return Integer.parseInt(line.trim());
+            } catch (Exception e) {
+                System.out.println("Enter valid numbers only :");
+            }
+        }
     }
 
 }

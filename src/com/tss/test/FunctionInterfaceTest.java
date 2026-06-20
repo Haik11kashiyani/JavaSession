@@ -50,16 +50,16 @@ public class FunctionInterfaceTest  {
     };
 
     //function ineterface
-    Function<Integer,Integer> f1 =(number,number)->{ System.out.println("factorial :"+number);
-
-        long factorial = 1;
-
-
-        for (int i = 1; i <= number; i++) {
-            factorial *= i;
-        }
-        return Math.toIntExact(factorial);};
-    BiFunction<Integer,Integer,Integer> bf1;
-    Predicate<>
+//    Function<Integer,Integer> f1 =(number,number)->{ System.out.println("factorial :"+number);
+//
+//        long factorial = 1;
+//
+//
+//        for (int i = 1; i <= number; i++) {
+//            factorial *= i;
+//        }
+//        return Math.toIntExact(factorial);};
+//    BiFunction<Integer,Integer,Integer> bf1;
+//    Predicate<>
 
 }
